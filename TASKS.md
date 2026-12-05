@@ -9,3 +9,14 @@
 - [x] Publish after Lloyd's explicit approval. CI run `36227917150` deployed commit `ddf8082e`; live `build-info.json`, service worker, and main bundle were fetched and matched that release.
 
 Local implementation: `src/components/ExerciseLogModal.js`, `src/components/SetTimer.js`, `src/context/TimerContext.js`; regression tests: `src/components/ExerciseLogModal.autoRest.test.js`.
+
+
+## 2026-12-05: Lean mobility videos
+# Lean mobility and video access
+- [x] Inspect current production source and hip program.
+- [x] Implement individual-drill catalog and video button.
+- [ ] Apply reviewed cloud plan patch after code release.
+- [x] Test: 416 app tests, 23 contract tests, lint, build and 320/390px browser checks.
+- [ ] Deploy and verify production.
+
+Mission Control creation rejected as unauthenticated.

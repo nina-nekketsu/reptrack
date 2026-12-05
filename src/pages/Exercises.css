@@ -2775,3 +2775,39 @@
     transform: translateX(-50%);
   }
 }
+
+/* Mobility-only video control sits beside the title, before the build tag. */
+.log-header-title-row:has(.mobility-video-link) {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.45rem;
+}
+.mobility-video-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  color: var(--ink-hi);
+  background: var(--bg-3);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.mobility-video-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.mobility-drill-guide {
+  color: var(--ink-mid);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.mobility-drill-guide p {
+  margin: 0.35rem 0;
+}

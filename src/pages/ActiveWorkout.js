@@ -16,6 +16,7 @@ import { useTimer } from '../context/TimerContext';
 import { useCoach } from '../context/CoachContext';
 import { useAuth } from '../context/AuthContext';
 import { loadLogs } from '../utils/exerciseHelpers';
+import { getMobilityDrill } from '../utils/mobilityVideos';
 import {
   detectOverload,
   getPreviousSets,
@@ -794,7 +795,7 @@ export default function ActiveWorkout() {
                 aria-valuenow={i + 1}
                 aria-valuetext={`Position ${i + 1} of ${exerciseProgress.length}`}
                 aria-keyshortcuts="ArrowUp ArrowDown"
-                aria-label={`Reorder ${ex.name}. ${isNext ? 'Next exercise. ' : ''}${reorderStatus}. ${ex.muscleGroup}, ${planEx.prescribedSets} sets of ${planEx.prescribedReps} reps. Hold and drag, or use Arrow Up and Arrow Down.`}
+                aria-label={`Reorder ${ex.name}. ${isNext ? 'Next exercise. ' : ''}${reorderStatus}. ${ex.muscleGroup}, ${getMobilityDrill(ex)?.dose || `${planEx.prescribedSets} sets of ${planEx.prescribedReps} reps`}. Hold and drag, or use Arrow Up and Arrow Down.`}
                 onPointerDown={(event) => {
                   event.stopPropagation();
                   handleExercisePointerDown(event, i, planEx.sessionOrderKey);
@@ -822,7 +823,7 @@ export default function ActiveWorkout() {
                   {ex.name}
                 </div>
                 <div className="aw-exercise-meta">
-                  {ex.muscleGroup} · {planEx.prescribedSets}×{planEx.prescribedReps}
+                  {ex.muscleGroup} · {getMobilityDrill(ex)?.dose || `${planEx.prescribedSets}×${planEx.prescribedReps}`}
                   {planEx.superset ? ` · Superset ${planEx.superset} · ${getRestRecommendation(planEx).rangeLabel}` : ''}
                 </div>
               </div>

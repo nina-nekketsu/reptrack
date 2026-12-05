@@ -1,6 +1,7 @@
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import ExerciseLogModal from './ExerciseLogModal';
+import mobilityCatalog from '../data/hipMobility.json';
 
 jest.mock('./SetTimer', () => () => <div>Timer</div>);
 jest.mock('./RecordBadges', () => () => null);
@@ -89,6 +90,28 @@ describe('ExerciseLogModal open and reopen positioning', () => {
     expect(body.scrollTo).toHaveBeenCalledWith({ top: 232, behavior: 'smooth' });
     expect(screen.getByRole('dialog')).toContainElement(focusedBeforePositioning);
     expect(document.activeElement).toBe(focusedBeforePositioning);
+  });
+
+  test('mobility opens at the instruction panel and does not reset manual scrolling after edits', () => {
+    const drill = mobilityCatalog.find((item) => item.id === 'mob-hip-flexor-stretch');
+    renderExercise(drill.id, [{ clientSetId: 'hold-one', reps: '1', weight: '0', done: false }], { exercise: drill });
+    const body = document.querySelector('.log-scroll-body');
+    body.scrollTop = 220;
+    const row = body.querySelector('[data-anchor-set="true"]');
+    body.getBoundingClientRect = jest.fn(() => ({ top: 100 }));
+    row.getBoundingClientRect = jest.fn(() => ({ top: 450 }));
+    flushPositioning();
+
+    expect(body.scrollTop).toBe(0);
+    expect(body.scrollTo).toHaveBeenLastCalledWith({ top: 0, behavior: 'auto' });
+    expect(body.firstElementChild).toHaveClass('mobility-drill-guide');
+    expect(body.firstElementChild).toHaveTextContent(drill.dose);
+    body.scrollTop = 160;
+    const callsBeforeEdit = body.scrollTo.mock.calls.length;
+    fireEvent.change(screen.getByRole('spinbutton', { name: 'Set 1 reps' }), { target: { value: '2' } });
+    flushPositioning();
+    expect(body.scrollTop).toBe(160);
+    expect(body.scrollTo).toHaveBeenCalledTimes(callsBeforeEdit);
   });
 
   test('applies the tall outer-sheet class only when the live-training flow opts in', () => {

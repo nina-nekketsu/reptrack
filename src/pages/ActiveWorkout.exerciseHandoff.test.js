@@ -4,6 +4,7 @@ import path from 'path';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import ActiveWorkout from './ActiveWorkout';
 import { saveActiveWorkoutSession } from '../lib/activeWorkoutSession';
+import mobilityCatalog from '../data/hipMobility.json';
 
 const mockNavigate = jest.fn();
 const mockPushActiveWorkoutSession = jest.fn();
@@ -143,6 +144,22 @@ describe('ActiveWorkout P1.5 exercise completion handoff', () => {
     mockPushActiveWorkoutSession.mockClear();
     saveActiveWorkoutSession.mockReset();
     saveActiveWorkoutSession.mockImplementation((...args) => actualSession.saveActiveWorkoutSession(...args));
+  });
+
+  test('shows real mobility duration in the row and its accessible label, while strength keeps its prescription', () => {
+    const drill = mobilityCatalog.find((item) => item.id === 'mob-hip-flexor-stretch');
+    setup({
+      storedExercises: [...exercises, drill],
+      planExercises: [
+        { exerciseId: drill.id, prescribedSets: 1, prescribedReps: 1 },
+        { exerciseId: 'squat', prescribedSets: 3, prescribedReps: 8 },
+      ],
+    });
+    const row = exerciseRow(drill.name);
+    expect(row).toHaveTextContent(drill.dose);
+    expect(row.querySelector('[role="spinbutton"]')).toHaveAccessibleName(expect.stringContaining(drill.dose));
+    expect(row).not.toHaveTextContent('1×1');
+    expect(exerciseRow('Squat')).toHaveTextContent('3×8');
   });
 
   test('opens the overview Log flow as a tall live-training sheet', () => {

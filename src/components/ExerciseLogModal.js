@@ -8,6 +8,7 @@ import Toast from './Toast';
 import Dialog from './ui/Dialog';
 import { CheckIcon, ClipboardIcon, EmptyIcon, TrashIcon } from './icons';
 import { formatBuildId } from '../utils/buildInfo';
+import { getMobilityDrill } from '../utils/mobilityVideos';
 import {
   calcTotals,
   bestSet,
@@ -349,6 +350,7 @@ export default function ExerciseLogModal({
 }) {
   const { user } = useAuth();
   const coach = useCoach();
+  const mobilityDrill = getMobilityDrill(exercise);
 
   const [activeTab, setActiveTab] = useState(initialTab); // 'log' | 'overview'
   const [sets, setSets] = useState([emptySetRow()]);
@@ -526,6 +528,13 @@ export default function ExerciseLogModal({
     const frameId = window.requestAnimationFrame(() => {
       const container = logScrollRef.current;
       if (!container) return;
+      // Mobility opens on its dose and instructions, not on the first logging row.
+      // This runs only on initialization; manual scrolling and row edits stay untouched.
+      if (mobilityDrill) {
+        container.scrollTop = 0;
+        container.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
       const anchorRow = container.querySelector('[data-anchor-set="true"]');
       if (!anchorRow) return;
       const contextIndex = getAnchorContextIndex(sets, anchorSetIndex);
@@ -1102,9 +1111,22 @@ export default function ExerciseLogModal({
             <div className="log-header-text">
               <div className="log-header-title-row">
                 <h3 className="modal-title" id="exercise-log-title">{exercise.name}</h3>
+                {mobilityDrill && (
+                  <a
+                    className="mobility-video-link"
+                    href={mobilityDrill.videoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Watch ${exercise.name} on YouTube (opens in a new tab)`}
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                    <span>Video</span>
+                  </a>
+                )}
                 <span className="build-id-tag build-id-tag--modal">{formatBuildId()}</span>
               </div>
               <p className="modal-sub">{exercise.muscleGroup} · Log your sets</p>
+
             </div>
 
             <SetTimer exerciseId={exercise.id} restStartRequest={restStartRequest} />
@@ -1140,6 +1162,13 @@ export default function ExerciseLogModal({
           onPointerUp={handleSetPointerEnd}
           onPointerCancel={handleSetPointerEnd}
         >
+              {mobilityDrill && (
+                <div className="mobility-drill-guide">
+                  <p><strong>{mobilityDrill.dose}</strong> · {mobilityDrill.cue}</p>
+                  <p>{mobilityDrill.logging}</p>
+                  {mobilityDrill.progression && <p>{mobilityDrill.progression}</p>}
+                </div>
+              )}
           {activeTab === 'log' ? (
             <>
               <div className="modal-divider" />
