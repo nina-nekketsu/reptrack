@@ -186,6 +186,21 @@
     "progression": "Optional progression: weeks 1–2, 30 seconds; weeks 3–5, 45 seconds; weeks 6–8, up to 60 seconds per side where applicable. Only progress if comfortable; never force range."
   },
   {
+    "id": "mob-pancake-supported",
+    "name": "Supported pancake stretch",
+    "type": "Mobility",
+    "muscleGroup": "Mobility",
+    "videoUrl": "https://youtu.be/xRlMDBUYKL0",
+    "cue": "Sit on a cushion with legs wide. Hinge forward from the hips with a flat back and hands on the floor for support. Stop when you feel your inner thighs; never round your lower back toward the floor.",
+    "dose": "30-second hold",
+    "prescribedSets": 1,
+    "prescribedReps": 1,
+    "phase": "cooldown",
+    "logging": "Log 1 rep after completing the full hold or sequence on both sides; no weight. Seconds are not reps.",
+    "timed": true,
+    "progression": "Optional progression: weeks 1–2, 30 seconds; weeks 3–5, 45 seconds; weeks 6–8, up to 60 seconds per side where applicable. Only progress if comfortable; never force range."
+  },
+  {
     "id": "mob-frog-internal-rotation",
     "name": "Frog stretch with internal rotation",
     "type": "Flexibility",

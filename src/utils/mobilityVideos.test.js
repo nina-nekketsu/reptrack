@@ -34,3 +34,10 @@ test.each([
 ])('rejects unsafe or non-video destination %s', (value) => {
   expect(isSafeYouTubeUrl(value)).toBe(false);
 });
+
+test('supported pancake stretch resolves to its own timed drill and video', () => {
+  const drill = getMobilityDrill({ id: 'mob-pancake-supported', type: 'Mobility' });
+  expect(drill.videoUrl).toBe('https://youtu.be/xRlMDBUYKL0');
+  expect(drill.timed).toBe(true);
+  expect(drill.cue).toMatch(/flat back/);
+});
