@@ -28,6 +28,20 @@
     "timed": false
   },
   {
+    "id": "mob-open-book",
+    "name": "Side-lying open book",
+    "type": "Mobility",
+    "muscleGroup": "Mobility",
+    "videoUrl": "https://youtu.be/rDviWORCWEw",
+    "cue": "Lie on your side with hips and knees bent and knees stacked. Open the top arm and follow it with your eyes; keep your knees together so the turn comes from your upper back, not your lower back.",
+    "dose": "6 slow repetitions per side; hold 3 seconds",
+    "prescribedSets": 1,
+    "prescribedReps": 6,
+    "phase": "warmup",
+    "logging": "Reps are per side where stated; complete both sides before marking the set done. No weight.",
+    "timed": false
+  },
+  {
     "id": "mob-bird-dog",
     "name": "Bird dog",
     "type": "Mobility",
@@ -233,7 +247,7 @@
     "name": "Hamstring stretch with strap",
     "type": "Flexibility",
     "muscleGroup": "Mobility",
-    "videoUrl": "https://youtu.be/r7Of03DkVMA",
+    "videoUrl": "https://youtu.be/Il1L75v6gq0",
     "cue": "Keep your back relaxed and soften your knee if needed.",
     "dose": "30-second hold per side",
     "prescribedSets": 1,
