@@ -1,2 +1,2 @@
-# Mobility integration
-M001/S01 implemented and verified locally. Release and cloud plan integration pending.
+# M002 Set controls
+S01 done: built, reviewed and released 2026-12-26.

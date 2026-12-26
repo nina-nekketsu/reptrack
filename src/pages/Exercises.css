@@ -2170,89 +2170,93 @@
   min-height: 44px;
 }
 
+/* The sheet is capped at 520px, so sets use this two-line layout at every width. */
+.sets-header {
+  display: none;
+}
+
+.set-row {
+  grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(44px, auto);
+  column-gap: clamp(4px, 1.4vw, 6px);
+  row-gap: 4px;
+  min-height: 0;
+  flex-shrink: 0;
+  padding-block: 6px;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+  overflow: hidden;
+  align-items: end;
+}
+
+.set-num {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: center;
+}
+
+.set-stepper--reps,
+.set-stepper--weight {
+  grid-template-rows: 16px 44px;
+  row-gap: 2px;
+  min-width: 0;
+}
+
+.set-stepper__label {
+  display: block;
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.set-stepper__button,
+.set-stepper .set-input {
+  grid-row: 2;
+}
+
+.set-stepper--reps { grid-column: 2; grid-row: 1; }
+.set-stepper--weight { grid-column: 3; grid-row: 1; }
+
+.set-row-actions {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(2, 44px);
+  gap: 0;
+  align-items: center;
+  align-self: center;
+  min-width: 0;
+}
+
+.set-row-actions > .set-input,
+.set-row-actions > .set-done-btn {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+}
+
+.set-row > .remove-set-btn {
+  grid-column: 3;
+  grid-row: 2;
+  justify-self: end;
+}
+
+/* History sits between type/done (2 x 44px) and delete (44px). */
+.set-row .set-ghost {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  align-self: center;
+  min-width: 0;
+  margin: 0 48px 0 92px;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.set-num {
+  font-size: clamp(0.75rem, 3vw, 0.8125rem);
+}
+
 @media (max-width: 600px) {
-  .sets-header {
-    display: none;
-  }
-
-  .set-row {
-    grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto 44px;
-    column-gap: clamp(4px, 1.4vw, 6px);
-    row-gap: 4px;
-    min-height: 0;
-    flex-shrink: 0;
-    padding-block: 6px;
-    border-bottom: 1px solid var(--line);
-    min-width: 0;
-    overflow: hidden;
-    align-items: end;
-  }
-
-  .set-num {
-    grid-column: 1;
-    grid-row: 1 / 3;
-    align-self: center;
-  }
-
-  .set-stepper--reps,
-  .set-stepper--weight {
-    grid-template-rows: 16px 44px;
-    row-gap: 2px;
-    min-width: 0;
-  }
-
-  .set-stepper__label {
-    display: block;
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-
-  .set-stepper__button,
-  .set-stepper .set-input {
-    grid-row: 2;
-  }
-
-  .set-stepper--reps { grid-column: 2; grid-row: 1; }
-  .set-stepper--weight { grid-column: 3; grid-row: 1; }
-
-  .set-row-actions {
-    grid-column: 2;
-    grid-row: 2;
-    display: grid;
-    grid-template-columns: repeat(3, 44px);
-    gap: 0;
-    align-items: center;
-    align-self: center;
-    min-width: 0;
-  }
-
-  .set-row-actions > .set-input,
-  .set-row-actions > .set-done-btn,
-  .set-row-actions > .remove-set-btn {
-    width: 44px;
-    min-width: 44px;
-    height: 44px;
-    min-height: 44px;
-  }
-
-  .set-row .set-ghost {
-    grid-column: 3;
-    grid-row: 2;
-    align-self: center;
-    justify-self: end;
-    max-width: 100%;
-    margin: 0;
-    overflow: hidden;
-    text-align: right;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .set-num {
-    font-size: clamp(0.75rem, 3vw, 0.8125rem);
-  }
-
   .log-scroll-body > .set-ghost,
   .set-feedback,
   .set-validation {

@@ -1,8 +1,8 @@
 import { getBestAllTimeSetRecord } from './exerciseHelpers';
 
-const query = (sessions, logicalSetNumber = 1) => getBestAllTimeSetRecord({
+const query = (sessions, logicalSetNumber = 1, atWeight = undefined) => getBestAllTimeSetRecord({
   logs: { row: sessions, other: [{ sets: [{ reps: 100, weight: 1000 }] }] },
-  exerciseId: 'row', logicalSetNumber,
+  exerciseId: 'row', logicalSetNumber, atWeight,
 });
 
 describe('all-time best saved primary set', () => {
@@ -57,6 +57,23 @@ describe('all-time best saved primary set', () => {
     expect(query([...sessions].reverse())).toEqual({ reps: 10, weight: 60 });
     expect(query([{ sets: [{ reps: 10, weight: 0 }] }, { sets: [{ reps: 12, weight: 0 }] }]))
       .toEqual({ reps: 12, weight: 0 });
+  });
+
+  test('atWeight returns most reps at that exact weight and position', () => {
+    const sessions = [
+      { sets: [{ reps: 50, weight: 60, warmup: true }, { reps: 9, weight: '60' },
+        { reps: 40, weight: 60, dropSetChild: true }, { reps: 20, weight: 60 }] },
+      { sets: [{ reps: 12, weight: 60 }] },
+      { deleted: true, sets: [{ reps: 30, weight: 60 }] },
+      { sets: [{ reps: 5, weight: 100 }] },
+      { sets: [{ reps: 15, weight: 0 }] },
+    ];
+    expect(query(sessions, 1, '60.0')).toEqual({ reps: 12, weight: 60 });
+    expect(query(sessions, 2, 60)).toEqual({ reps: 20, weight: 60 });
+    expect(query(sessions, 1, '0')).toEqual({ reps: 15, weight: 0 });
+    ['62.5', '', null, '-1', 'abc'].forEach((weight) => {
+      expect(query(sessions, 1, weight)).toBeNull();
+    });
   });
 
   test('returns null for absent history/position and does not mutate history', () => {

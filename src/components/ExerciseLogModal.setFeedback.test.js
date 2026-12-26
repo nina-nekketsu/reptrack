@@ -160,4 +160,22 @@ describe('P1.2 motion CSS contract', () => {
     expect(css).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*\.toast--enter\s*\{[\s\S]*animation:\s*none;[\s\S]*opacity:\s*1;/);
     expect(css).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*\.toast--exit\s*\{[\s\S]*animation:\s*none;[\s\S]*opacity:\s*0;/);
   });
+
+  test('keeps delete outside the type/done group and pinned to the far right', () => {
+    renderModal();
+    const remove = screen.getByRole('button', { name: 'Remove set 1' });
+    const row = remove.closest('.set-row');
+    const actions = row.querySelector('.set-row-actions');
+
+    expect(remove.parentElement).toBe(row);
+    expect(actions).toContainElement(screen.getByRole('combobox', { name: 'Set 1 type' }));
+    expect(actions).toContainElement(screen.getByRole('button', { name: 'Mark set 1 done' }));
+    expect(actions).not.toContainElement(remove);
+    expect(readCssRule(readExercisesCss(), '.set-row > .remove-set-btn')).toMatch(/grid-column: 3;[\s\S]*justify-self: end;/);
+
+    while (screen.queryAllByRole('button', { name: /^Remove set/ }).length > 1) {
+      fireEvent.click(screen.getAllByRole('button', { name: /^Remove set/ })[0]);
+    }
+    expect(screen.getByRole('button', { name: 'Remove set 1' })).toBeDisabled();
+  });
 });

@@ -213,10 +213,13 @@ export function getBestExactSetRecord({
 /** Best saved primary set at this position, across every rep count and session.
  * Rank by heaviest weight first, then most reps at that exact weight.
  * Never combine reps and weight from different historical sets.
+ * Pass atWeight to get the most reps at that exact weight instead (blank/invalid: null).
  */
-export function getBestAllTimeSetRecord({ logs, exerciseId, logicalSetNumber }) {
+export function getBestAllTimeSetRecord({ logs, exerciseId, logicalSetNumber, atWeight }) {
   const position = Number(logicalSetNumber);
   if (!Number.isInteger(position) || position <= 0) return null;
+  const requiredWeight = atWeight === undefined ? undefined : normalizeValidWeight(atWeight);
+  if (requiredWeight === null) return null;
   const sessions = Array.isArray(logs?.[exerciseId]) ? logs[exerciseId] : [];
   let best = null;
   sessions.forEach((session) => {
@@ -230,6 +233,7 @@ export function getBestAllTimeSetRecord({ logs, exerciseId, logicalSetNumber }) 
       const reps = normalizeValidReps(set.reps);
       const weight = normalizeValidWeight(set.weight);
       if (reps === null || weight === null) return;
+      if (requiredWeight !== undefined && weight !== requiredWeight) return;
       if (!best || weight > best.weight
         || (weight === best.weight && reps > best.reps)) {
         best = { reps, weight };

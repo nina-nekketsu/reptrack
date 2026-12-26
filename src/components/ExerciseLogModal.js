@@ -513,14 +513,22 @@ export default function ExerciseLogModal({
   const anchorSetIndex = getAnchorSetIndex(sets);
   const bestRecordHelpers = useMemo(() => sets.map((set, index) => {
     if (isWarmupRow(set) || isDropsetChild(set)) return null;
-    const record = getBestAllTimeSetRecord({
+    const query = {
       logs: comparisonLogs,
       exerciseId: exercise.id,
       logicalSetNumber: getLogicalSetNumber(sets, index),
-    });
-    return record
-      ? `Best: ${record.reps} reps · ${record.weight} kg`
-      : 'No saved best yet';
+    };
+    const record = getBestAllTimeSetRecord(query);
+    const weight = set.weight ?? '';
+    const recordAtWeight = getBestAllTimeSetRecord({ ...query, atWeight: weight });
+    return {
+      atWeight: weight === '' || !Number.isFinite(Number(weight))
+        ? 'Enter a weight'
+        : `At ${Number(weight)} kg: ${recordAtWeight ? `${recordAtWeight.reps} reps` : 'none yet'}`,
+      allTime: record
+        ? `Best: ${record.reps} reps · ${record.weight} kg`
+        : 'No saved best yet',
+    };
   }), [sets, comparisonLogs, exercise.id]);
 
   useEffect(() => {
@@ -1315,11 +1323,12 @@ export default function ExerciseLogModal({
                             <span aria-hidden="true">o</span>
                           )}
                         </button>
-                        <button className="remove-set-btn" aria-label={`Remove set ${i + 1}`} onClick={() => removeSet(i)} disabled={sets.length === 1}>x</button>
                       </div>
+                      <button className="remove-set-btn" aria-label={`Remove set ${i + 1}`} onClick={() => removeSet(i)} disabled={sets.length === 1}>x</button>
                       {bestRecordHelpers[i] && (
                         <div className="set-ghost" aria-label={`Historical best for set ${getSetLabel(sets, i)}`}>
-                          {bestRecordHelpers[i]}
+                          <div>{bestRecordHelpers[i].atWeight}</div>
+                          <div>{bestRecordHelpers[i].allTime}</div>
                         </div>
                       )}
                     </div>

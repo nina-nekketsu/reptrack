@@ -55,6 +55,7 @@ const viewports = [
   { width: 393, height: 852 },
   { width: 430, height: 932 },
   { width: 430, height: 390, name: '430x390-short' },
+  { width: 1024, height: 768 },
 ];
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -184,6 +185,12 @@ function verdictFor(metrics) {
     timerAtMost40Percent390: metrics.viewport.width !== 390 || metrics.stickyHeight <= metrics.viewport.height * 0.4,
     threeRowsVisible390: metrics.viewport.width !== 390 || metrics.completeRowsVisible >= 3,
     noSetControlOverlaps: metrics.rowLayouts.every((row) => row.controlOverlaps.length === 0),
+    deleteFarRight: metrics.rowLayouts.every(({ rowRect, ghostRect, elements }) => {
+      const done = elements.find(({ name }) => name.includes('set-done-btn')).rect;
+      const remove = elements.find(({ name }) => name === 'remove-set-btn').rect;
+      return rowRect.right - remove.right <= 2 && remove.left - done.right >= 44
+        && ghostRect.left >= done.right && ghostRect.right <= remove.left;
+    }),
     setContentContained: metrics.rowLayouts.every((row) => !row.contentEscapesRow),
     noSetFlowOverlaps: metrics.rowLayouts.every((row) => !row.flowOverlap),
     digitClamp: metrics.activeDigitFontSize >= 24 && metrics.activeDigitFontSize <= 32,
