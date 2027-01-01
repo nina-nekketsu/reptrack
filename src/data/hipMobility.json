@@ -99,6 +99,20 @@
     "progression": "Optional progression: start with 1 × 5 per side; weeks 3–5, 2–3 × 5; weeks 6–8, 3 × 6 with a 3-second hold. Add sets only if time and recovery allow; never force range."
   },
   {
+    "id": "mob-seated-hip-rotation",
+    "name": "Seated hip rotations",
+    "type": "Mobility",
+    "muscleGroup": "Mobility",
+    "videoUrl": "https://youtu.be/NQR5quF7grU",
+    "cue": "Sit tall on a firm bench with your feet free. Keep your thigh still and swing that foot slowly out, then in. Keep your pelvis level; stop if your hip or knee pinches.",
+    "dose": "5 slow repetitions per side; pause 2 seconds at each end",
+    "prescribedSets": 1,
+    "prescribedReps": 5,
+    "phase": "warmup",
+    "logging": "Reps are per side where stated; complete both sides before marking the set done. No weight.",
+    "timed": false
+  },
+  {
     "id": "mob-hip-hinge-dowel",
     "name": "Hip hinge with dowel",
     "type": "Mobility",
