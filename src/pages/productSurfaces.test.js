@@ -66,7 +66,7 @@ describe('Today and History product surfaces', () => {
     render(<History />);
 
     await userEvent.click(screen.getByRole('button', { name: /1 exercise session/i }));
-    expect(screen.getByRole('dialog', { name: /2026/i })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: new RegExp(String(new Date().getFullYear())) })).toBeInTheDocument();
     expect(screen.getAllByText(/1 sets/)).not.toHaveLength(0);
 
     await userEvent.click(screen.getByRole('button', { name: 'Edit or delete' }));
